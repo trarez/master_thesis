@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RF - GSA Thesis</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.js"></script>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -23,7 +27,7 @@
         }
         a {
             color: #0066cc;
-            text-decoration: none;
+            text-decoration: none
         }
         a:hover {
             text-decoration: underline;
@@ -34,47 +38,56 @@
     <h1>Final Project Page on Global Sensitivity Analysis</h1>
 
     <p>The final project for the master's degree involves an extensive knowledge, understanding, and application of Global Sensitivity Analysis (GSA). 
-        It also contributes to the novel application of GSA as an improvement of the Variable Importance measures in Random Forest applications, as proposed by Vannucci et al. 2024[1].
+        It also contributes to the novel application of GSA as an improvement of the Variable Importance measures in Random Forest applications, as proposed by Vannucci et al. (2024).
     </p>
-
-    <img src="https://github.com/trarez/trarez.github.io/blob/main/Images/Roadmap_Thesis.jpg" alt="Thesis Roadmap">
 
     <h2>1. The Theory and the Tools</h2>
 
-    
+    <p></p>
+
     <ul>
         <li><a href="theory_tools.Rmd">Theory and Tools Overview</a></li>
     </ul>
 
     <h2>2. Basic GSA Applications</h2>
-    <p> <td> <ul> <li>Bateman Function</li> <li>Sobol G Function</li> <li>Sobol G* Function</li> <li>K Function</li> <li>Liu Function</li> <li>Hishigami Function</li> <li>Morris Function</li> </ul> </td>
-For each function, uncertainty analyses have been performed. Beyond these, first and total sensitivity indices have been calculated and properly plotted. Different combinations of first-order and total-order sensitivity indices have been calculated for some functions, such as “Jansen 1999”, “Homma 1996” and “Sobol 2007” for first-order sensitivity indices. It is shown in what sense and how “Jansen 1999” is better than “Homma 1996” and “Sobol 2007”, also by comparing convergence rates and their plots. Computation times have also been measured to provide a rough assessment of the cost-complexity of indices computation.
-Different sampling techniques have been tried as well, random-uniformly, LHS and Quasi-Random.
-In some cases, scatter plots of model inputs against the model output have been generated, as a tool to assess the sensitivity of a single input/factor variable.
-For first-order and total-order sensitivity indices results (from now on “Si” and “STi” results), bootstrapping, confidence intervals and the assessment of effective dimensions are discussed.</p>
+    <p> 
+        The Global Sensitivity Analysis literature has developed a series of benchmark functions to test the performance of the different sampling designs, SA indices estimators or even new SA methodologies. These have analytical solutions for the indices, thus giving the opportunity to compare the results and convergence rates. 
+        <td> <ul> 
+        <li>- Bateman Function;</li> 
+        <li>- Sobol G Function;</li> 
+        <li>- Sobol G* Function;</li> 
+        <li>- K Function;</li> 
+        <li>- Liu Function;</li> 
+        <li>- Hishigami Function;</li> 
+        <li>- Morris Function</li> </ul> </td>
+For each function, uncertainty analyses (UA) have been performed. Beyond these, first (Si) and total-order sensitivity (STi) indices have been calculated and properly plotted. Different combinations of first-order and total-order sensitivity indices have been calculated for some functions, such as “Jansen 1999”, “Homma 1996” and “Sobol 2007” for first-order sensitivity indices. It is shown in what sense and how “Jansen 1999” is better than “Homma 1996” and “Sobol 2007”, also by comparing convergence rates and their plots. <br> Computation times have also been measured to provide a rough assessment of the cost-complexity of indices computation.
+Different sampling techniques have been tried as well, such as random-uniformly, LHS and Quasi-Random.
+In some cases, scatterplots of model inputs against the model output have been generated, as a tool to assess the sensitivity of a single input/factor variable.
+For first-order and total-order sensitivity indices results, bootstrapping, confidence intervals and the assessment of effective dimensions are discussed.</p>
     <ul>
-        <li><a href="basic_gsa.Rmd">Basic GSA Application</a></li>
+        <li>Navigate the rendered script from here: <a href="basic_gsa.Rmd">Basic GSA Application</a></li>
     </ul>
 
-    <h2>3. Modeling of the Modeling Process</h2>
-    <p>Moving beyond the basic Variance-based GSA applications, the modelling of the modelling process is explored. Also called “multiverse analysis”, this involves the computation of assumptions, inner beliefs and eventual biases of researchers and then the study of their impact (sensitivity analysis) on the final output.
-First examples of triggers involve their use to the previous analytical functions. For example, a trigger is defined to discern whether to compute a Sobol’ G or a Sobol’ G* function, then the indices are calculated to discover how it impacts the output. Triggers can be multi-valued, and specific examples are shown with financial examples.
-A more complex example involves the time series volatility models. A trigger is used to decide how to model the shock asymmetries due to the leverage effect. T-GARCH and GJR-GARCH outputs are deployed and assessed in the trigger fashion.</p>
+    <h2>3. Modelling of the Modelling Process</h2>
+    <p>Moving beyond the basic Variance-based GSA applications, the modelling of the modelling process (MOMP) is explored. Also called “multiverse analysis”, this involves the computation of assumptions, inner beliefs and eventual biases of researchers and then the study of their impact (sensitivity analysis) on the final output.
+First examples of triggers involve their use to the previous analytical functions. For example, a trigger is defined to discern whether to compute a Sobol’ G or a Sobol’ G* function, then the indices are calculated to discover how it impacts the output. 
+Triggers can be multi-valued, and specific examples are shown with simple financial applications.
+A more complex example involves the time series volatility models. A trigger is used to decide how to model the shock asymmetries due to the leverage effect. T-GARCH and GJR-GARCH outputs are deployed and assessed in the trigger fashion. In this case, given the moderate complexity of the model, a parallelization is carried out.</p>
     <ul>
-        <li><a href="momp.Rmd">MOMP Analysis</a></li>
+        <li>Navigate the rendered script from here: <a href="momp.Rmd">MOMP Analysis</a></li>
     </ul>
 
     <h2>4. A GSA application in Time Series</h2>
     <p>GARCH modelling with triggers gave us a great opportunity to explore more about time series applications of GSA. 
-        We delve deeper into this field taking as main reference Planas and Depoutut, that focuses on the mean equation using Bayesian Average Modelling</p>
+        We delve deeper into this field taking as main reference Planas and Depoutut, that focuses on the mean equation using Bayesian Average Modelling.</p>
     <ul>
-        <li><a href="econ_time_series.Rmd">Economics Time Series Application</a></li>
+        <li>Navigate the rendered script from here: <a href="econ_time_series.Rmd">Economics Time Series Application</a></li>
     </ul>
 
     <h2>5. GSA x ML: An Extension of VIM in RF</h2>
-    <p>The final section has its rationale in the current trend of explainability in Machine Learning. Ranking the variable importance (VI) is a pivotal aspect in this emerging context. The ML sub-field of inquiry is about Decision Trees. An analysis of the VI methodologies in this sub-field is performed (CART, RF, Conditional RF and Sobol MDA). Finally, a novel application that merges GSA and RF is discussed, tested and eventually corroborated with the use of Root Mean Squared Error in variable importance ranking.</p>
+    <p>The final section has its rationale in the current trend of explainability in Machine Learning. Ranking the variable importance (VI) from Machine Learning models is a pivotal aspect in this emerging context. The ML sub-field of inquiry is about Decision Trees. An analysis of the VI methodologies in this sub-field is performed (CART, RF, Conditional RF and Sobol MDA). Finally, a novel application that merges GSA and RF is discussed, tested and eventually corroborated with the use of Root Mean Squared Error in variable importance ranking.</p>
     <ul>
-        <li><a href="gsa_ml_vim_rf.Rmd">GSA x ML: VIM in RF Extension</a></li>
+        <li>Navigate the rendered script from here: <a href="gsa_ml_vim_rf.Rmd">GSA x ML: VIM in RF Extension</a></li>
     </ul>
 </body>
 </html>
