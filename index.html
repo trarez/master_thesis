@@ -46,14 +46,14 @@
     <p></p>
 
     <ul>
-        <li><a href="theory_tools.Rmd">Theory and Tools Overview</a></li>
+        <li><a href="Learn the GSA Tools/theory_tools_index.html">Theory and Tools Overview</a></li>
     </ul>
 
     <h2>2. Basic GSA Applications</h2>
     <p> 
         The Global Sensitivity Analysis literature has developed a series of benchmark functions to test the performance of the different sampling designs, SA indices estimators or even new SA methodologies. These have analytical solutions for the indices, thus giving the opportunity to compare the results and convergence rates. 
         <td> <ul> 
-        <li>- Bateman Function;</li> 
+        <li>- Bateman Function;</li>
         <li>- Sobol G Function;</li> 
         <li>- Sobol G* Function;</li> 
         <li>- K Function;</li> 
@@ -65,29 +65,29 @@ Different sampling techniques have been tried as well, such as random-uniformly,
 In some cases, scatterplots of model inputs against the model output have been generated, as a tool to assess the sensitivity of a single input/factor variable.
 For first-order and total-order sensitivity indices results, bootstrapping, confidence intervals and the assessment of effective dimensions are discussed.</p>
     <ul>
-        <li>Navigate the rendered script from here: <a href="basic_gsa.Rmd">Basic GSA Application</a></li>
+        <li>Navigate the rendered script from here: <a href="Variance-Based Methods Tests/Vb_methods_index.html">Basic GSA Applications</a></li>
     </ul>
 
     <h2>3. Modelling of the Modelling Process</h2>
     <p>Moving beyond the basic Variance-based GSA applications, the modelling of the modelling process (MOMP) is explored. Also called “multiverse analysis”, this involves the computation of assumptions, inner beliefs and eventual biases of researchers and then the study of their impact (sensitivity analysis) on the final output.
 First examples of triggers involve their use to the previous analytical functions. For example, a trigger is defined to discern whether to compute a Sobol’ G or a Sobol’ G* function, then the indices are calculated to discover how it impacts the output. 
-Triggers can be multi-valued, and specific examples are shown with simple financial applications.
+Triggers can be multi-valued, and specific examples are shown with simple financial applications, such as Value-at-Risk (VaR) computation.
 A more complex example involves the time series volatility models. A trigger is used to decide how to model the shock asymmetries due to the leverage effect. T-GARCH and GJR-GARCH outputs are deployed and assessed in the trigger fashion. In this case, given the moderate complexity of the model, a parallelization is carried out.</p>
     <ul>
-        <li>Navigate the rendered script from here: <a href="momp.Rmd">MOMP Analysis</a></li>
+        <li>Navigate the rendered script from here: <a href="Use of Triggers/use_of_triggers_index.html">MOMP Analysis</a></li>
     </ul>
 
     <h2>4. A GSA application in Time Series</h2>
     <p>GARCH modelling with triggers gave us a great opportunity to explore more about time series applications of GSA. 
         We delve deeper into this field taking as main reference Planas and Depoutut, that focuses on the mean equation using Bayesian Average Modelling.</p>
     <ul>
-        <li>Navigate the rendered script from here: <a href="econ_time_series.Rmd">Economics Time Series Application</a></li>
+        <li>Navigate the rendered script from here: <a href="GSA Applications in Time Series/GSA_TS_application_index.html">Economics Time Series Application</a></li>
     </ul>
 
     <h2>5. GSA x ML: An Extension of VIM in RF</h2>
     <p>The final section has its rationale in the current trend of explainability in Machine Learning. Ranking the variable importance (VI) from Machine Learning models is a pivotal aspect in this emerging context. The ML sub-field of inquiry is about Decision Trees. An analysis of the VI methodologies in this sub-field is performed (CART, RF, Conditional RF and Sobol MDA). Finally, a novel application that merges GSA and RF is discussed, tested and eventually corroborated with the use of Root Mean Squared Error in variable importance ranking.</p>
     <ul>
-        <li>Navigate the rendered script from here: <a href="gsa_ml_vim_rf.Rmd">GSA x ML: VIM in RF Extension</a></li>
+        <li>Navigate the rendered script from here: <a href="Enhancing VI in RF with GSA/GSA_in_ML_index.html">GSA x ML: VIM in RF Extension.</a></li>
     </ul>
 </body>
 </html>

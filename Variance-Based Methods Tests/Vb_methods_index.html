@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic GSA Applications</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #666;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Basic Global Sensitivity Analysis Applications</h1>
+
+    <p>This section explores fundamental applications of Global Sensitivity Analysis (GSA) using benchmark functions and various sensitivity indices.</p>
+
+    <h2>1. Introduction to GSA Benchmark Functions</h2>
+    <p>Overview of commonly used benchmark functions in GSA literature:</p>
+
+    <td> 
+        <ul> 
+            <li>Bateman Function:
+                <div class="formula" id="bateman-formula"></div>
+            </li>
+            <li>Sobol G Function:
+                <div class="formula" id="sobol-g-formula"></div>
+            </li> 
+            <li>Sobol G* Function:
+                <div class="formula" id="sobol-g-star-formula"></div>
+            </li> 
+            <li>K Function:
+                <div class="formula" id="k-function-formula"></div>
+            </li> 
+            <li>Liu Function:
+                <div class="formula" id="liu-formula"></div>
+            </li> 
+            <li>Ishigami Function:
+                <div class="formula" id="ishigami-formula"></div>
+            </li> 
+            <li>Morris Function:
+                <div class="formula" id="morris-formula"></div>
+            </li>
+        </ul>
+    </td>
+
+    <h2>2. Uncertainty Analysis (UA)</h2>
+    <p>Techniques for performing uncertainty analysis on benchmark functions:</p>
+    <ul>
+        <li>Monte Carlo simulations</li>
+        <li>Latin Hypercube Sampling (LHS)</li>
+        <li>Quasi-Random sampling methods</li>
+    </ul>
+
+    <h2>3. First-Order and Total-Order Sensitivity Indices</h2>
+    <p>Calculation and interpretation of sensitivity indices:</p>
+    <ul>
+        <li>Sobol' first-order indices (Si)</li>
+        <li>Total-order sensitivity indices (STi)</li>
+        <li>Comparison of "Jansen 1999", "Homma 1996", and "Sobol 2007" methods</li>
+    </ul>
+
+    <h2>4. Visualization Techniques</h2>
+    <p>Methods for visualizing GSA results:</p>
+    <ul>
+        <li>Bar plots of sensitivity indices</li>
+        <li>Scatter plots of model inputs vs outputs</li>
+        <li>Convergence plots for different estimators</li>
+    </ul>
+
+    <h2>5. Sampling Techniques Comparison</h2>
+    <p>Analysis of different sampling methods for GSA:</p>
+    <ul>
+        <li>Random uniform sampling</li>
+        <li>Latin Hypercube Sampling (LHS)</li>
+        <li>Quasi-Random sequences (e.g., Sobol' sequences)</li>
+    </ul>
+
+    <h2>6. Advanced GSA Concepts</h2>
+    <p>Exploration of additional GSA techniques:</p>
+    <ul>
+        <li>Bootstrapping for confidence intervals</li>
+        <li>Assessment of effective dimensions</li>
+        <li>Grouping and screening methods</li>
+    </ul>
+
+    <h2>7. Implementation and Scripts</h2>
+    <p>Access the R scripts and Jupyter notebooks demonstrating basic GSA applications:</p>
+    <ul>
+        <li><a href="scripts/sobol_g_function_analysis.R">Sobol G Function Analysis</a></li>
+        <li><a href="scripts/sensitivity_indices_comparison.R">Sensitivity Indices Comparison</a></li>
+        <li><a href="notebooks/gsa_visualization.ipynb">GSA Visualization Techniques</a></li>
+    </ul>
+
+    <h2>8. Computational Efficiency</h2>
+    <p>Discussion on computational aspects of GSA:</p>
+    <ul>
+        <li>Comparison of computation times for different methods</li>
+        <li>Strategies for optimizing GSA calculations</li>
+        <li>Parallel computing for large-scale GSA</li>
+    </ul>
+
+    <p><a href="../index.html">Return to Main Page</a></p>
+
+    <!--This section includes scripts for rendering KaTeX formulas. -->
+
+    
+    <script>
+        function renderFormula(elementId, formula) {
+            katex.render(formula, document.getElementById(elementId), {
+                throwOnError: false,
+                displayMode: true
+            });
+        }
+
+        // Render formulas
+        renderFormula('bateman-formula', 'f(\\mathbf{x}) = \\sum_{i=1}^d (-1)^{i+1} \\exp(-ix_i)');
+        
+        renderFormula('sobol-g-formula', 'g(\\mathbf{x}) = \\prod_{i=1}^d \\frac{|4x_i - 2| + a_i}{1 + a_i}, \\quad x_i \\in [0,1]');
+        
+        renderFormula('sobol-g-star-formula', 'g^*(\\mathbf{x}) = \\frac{\\prod_{i=1}^d (x_i + 0.5)}{\\prod_{i=1}^d (1 + \\frac{i}{d+1})}');
+        
+        renderFormula('k-function-formula', 'f(\\mathbf{x}) = \\sum_{i=1}^d (-1)^i \\prod_{j=1}^i x_j');
+        
+        renderFormula('liu-formula', 'f(\\mathbf{x}) = \\prod_{i=1}^d \\frac{2(x_i - 0.5)^2 + 8(x_i - 0.5)^4 + 0.5}{3}');
+        
+        renderFormula('ishigami-formula', 'f(\\mathbf{x}) = \\sin(x_1) + a \\sin^2(x_2) + b x_3^4 \\sin(x_1)');
+        
+        renderFormula('morris-formula', 'f(\\mathbf{x}) = \\beta_0 + \\sum_{i=1}^k \\beta_i w_i + \\sum_{i<j}^k \\beta_{ij} w_i w_j + \\sum_{i<j<l}^k \\beta_{ijl} w_i w_j w_l + \\cdots + \\beta_{12\\ldots k} w_1 w_2 \\cdots w_k');
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSA x ML: VIM in RF Extension</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #666;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>GSA x ML: Variable Importance Measures in Random Forests Extension</h1>
+
+    <p>This section explores the intersection of Global Sensitivity Analysis (GSA) and Machine Learning (ML), specifically focusing on extending Variable Importance Measures (VIM) in Random Forests (RF).</p>
+
+    <h2>1. Introduction to Variable Importance in Machine Learning</h2>
+    <p>Variable importance is crucial for understanding and interpreting machine learning models. In the context of Random Forests, it helps identify which features contribute most to the model's predictions.</p>
+
+    <h2>2. Traditional VIM Methods in Random Forests</h2>
+    <p>We examine conventional approaches to measuring variable importance in Random Forests:</p>
+    <ul>
+        <li>Mean Decrease in Accuracy (MDA)</li>
+        <li>Mean Decrease in Gini (MDG)</li>
+        <li>Permutation Importance</li>
+    </ul>
+
+    <h2>3. GSA-Inspired Extensions to VIM</h2>
+    <p>This section introduces novel approaches that incorporate GSA principles into Random Forest VIM:</p>
+    <ul>
+        <li>Sobol-based Variable Importance</li>
+        <li>SHAP (SHapley Additive exPlanations) Values in RF context</li>
+        <li>Morris Method adaptation for RF</li>
+    </ul>
+
+    <h2>4. Comparative Analysis</h2>
+    <p>We compare traditional and GSA-inspired VIM methods using various datasets and metrics:</p>
+    <ul>
+        <li>Accuracy of feature ranking</li>
+        <li>Stability across different RF runs</li>
+        <li>Computational efficiency</li>
+    </ul>
+
+    <h2>5. Case Studies</h2>
+    <p>Real-world applications demonstrating the effectiveness of GSA-extended VIM in Random Forests:</p>
+    <ul>
+        <li>Financial market prediction</li>
+        <li>Environmental impact assessment</li>
+        <li>Genomic data analysis</li>
+    </ul>
+
+    <h2>6. Implementation and Scripts</h2>
+    <p>Access the R scripts and Jupyter notebooks used for this analysis:</p>
+    <ul>
+        <li><a href="scripts/rf_vim_traditional.R">Traditional RF VIM Implementation</a></li>
+        <li><a href="scripts/rf_vim_gsa_extension.R">GSA-Extended RF VIM Implementation</a></li>
+        <li><a href="notebooks/comparative_analysis.ipynb">Comparative Analysis Notebook</a></li>
+    </ul>
+
+    <h2>7. Conclusions and Future Work</h2>
+    <p>Summary of findings and potential areas for further research in combining GSA and ML techniques for improved model interpretability.</p>
+
+    <p><a href="../index.html">Return to Main Page</a></p>
+</body>
+</html>
