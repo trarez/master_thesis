@@ -1,0 +1,5 @@
+From "Fortune and future of SA" in "Sensitivity analysis (2000)"
+
+- The existence of a variaty of sources of variation, many of which are linked to choices of the modeller, calls for objective model assessment procedures. Unfortunately the number of setings where models are applied is infinite, as are the possible uses of SA to improve them". 
+^^ PREDATES Multiverse analysis
+

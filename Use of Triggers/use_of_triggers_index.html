@@ -32,17 +32,54 @@
         a:hover {
             text-decoration: underline;
         }
+
+        .r-markdown-link {
+            display: flex;
+            align-items: center;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .r-markdown-link a {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #0066cc;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+        
+        .r-markdown-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .rstudio-logo {
+            width: 30px;
+            height: auto;
+        }
+
     </style>
+
+
 </head>
 <body>
-    <h1>Use of Triggers in Same Data Different Researchers (SDDR) Problems</h1>
+    <h1>Modelling of the Modelling Process: Use of Triggers</h1>
 
-    <p>This section explores how triggers can be utilized to automate and streamline the process of analyzing the Same Data Different Researchers (SDDR) problems, enhancing reproducibility and efficiency in research.</p>
+    <p>This section explores how triggers can be utilized to automate and streamline the process of analyzing the problems, enhancing reproducibility, efficiency and robustness in research.</p>
 
     <h2>1. Introduction to Triggers in Research Automation</h2>
-    <p>Triggers are events or conditions that initiate automated processes. In the context of SDDR problems, triggers can help standardize analysis procedures across different researchers[1].</p>
 
-    <h2>2. Types of Triggers Applicable to SDDR</h2>
+
+    <p>It is appropriate in modelling studies to consider multiple candidate models that differ
+        in their assumptions or specifications. A particularly radical version of this approach is the
+        “modelling of the modelling process” proposed by Piano et al.. This exploration can be
+        performed in a Monte Carlo framework, as discussed in Kroese et al., by defining random
+        “triggers” that determine the model to be followed in each simulation. In this way,
+        we can combine the predictions from these models while accounting simultaneously for the
+        uncertainty associated with each model’s parameters.</p>
+
+    <h2>2. Use of triggers in Same Data, Different Researchers contexts</h2>
     <ul>
         <li>Data Upload Triggers: Initiate analysis when new data is uploaded</li>
         <li>Time-Based Triggers: Schedule regular reanalysis of datasets</li>
@@ -50,48 +87,28 @@
         <li>Conditional Triggers: Based on specific data characteristics or preliminary results</li>
     </ul>
 
-    <h2>3. Implementing Triggers in Research Workflows</h2>
+    <h2>3. Trigger implementation with Analytical Functions</h2>
+
+    <p class="r-markdown-link">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAx5hTJjeIWJA7pmVzHinb2xC_GDI7OqCjw&s" alt="RStudio Logo" class="rstudio-logo">
+        <a href="Use of triggers.nb.html">R Markdown here </a>
+    </p>
+
     <p>Strategies for integrating triggers into research pipelines to ensure consistency across different researchers:</p>
-    <ul>
-        <li>Automated Data Preprocessing</li>
-        <li>Standardized Analysis Execution</li>
-        <li>Result Comparison and Validation</li>
-    </ul>
 
-    <h2>4. Benefits of Trigger-Based Automation in SDDR</h2>
-    <ul>
-        <li>Enhanced Reproducibility: Ensures consistent application of methods</li>
-        <li>Time Efficiency: Reduces manual intervention in repetitive tasks</li>
-        <li>Error Reduction: Minimizes human error in analysis procedures</li>
-        <li>Facilitates Collaboration: Enables seamless sharing of analysis workflows</li>
-    </ul>
+    <h2>4. Trigger implementation in Risk Managements settings (Value-at-Risk) models</h2>
 
-    <h2>5. Challenges and Considerations</h2>
-    <p>Potential issues to address when implementing trigger-based automation:</p>
-    <ul>
-        <li>Flexibility vs. Standardization Balance</li>
-        <li>Handling Unexpected Data Variations</li>
-        <li>Ensuring Transparency in Automated Processes</li>
-    </ul>
+    <p class="r-markdown-link">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAx5hTJjeIWJA7pmVzHinb2xC_GDI7OqCjw&s" alt="RStudio Logo" class="rstudio-logo">
+        <a href="VaR-MOMP.html">R Markdown here</a>
+    </p>
 
-    <h2>6. Case Studies</h2>
-    <p>Examples of successful implementations of trigger-based automation in SDDR scenarios:</p>
-    <ul>
-        <li>Multi-institutional Clinical Data Analysis</li>
-        <li>Collaborative Genomics Research</li>
-        <li>Meta-analysis of Published Studies</li>
-    </ul>
+    <h2>5. Trigger implementation in more complex models: T-GARCH vs GJR-GARCH models</h2>
 
-    <h2>7. Implementation and Scripts</h2>
-    <p>Access the R scripts and Jupyter notebooks demonstrating trigger-based automation for SDDR problems:</p>
-    <ul>
-        <li><a href="scripts/data_upload_trigger.R">Data Upload Trigger Implementation</a></li>
-        <li><a href="scripts/time_based_reanalysis.R">Time-Based Reanalysis Trigger</a></li>
-        <li><a href="notebooks/version_control_trigger.ipynb">Version Control Trigger Notebook</a></li>
-    </ul>
-
-    <h2>8. Future Directions</h2>
-    <p>Exploring potential advancements in trigger-based automation for research reproducibility and collaboration.</p>
+    <p class="r-markdown-link">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAx5hTJjeIWJA7pmVzHinb2xC_GDI7OqCjw&s" alt="RStudio Logo" class="rstudio-logo">
+        <a href="Triggers_in_GARCH.nb.html">R Markdown here</a>
+    </p>
 
     <p><a href="../index.html">Return to Main Page</a></p>
 </body>

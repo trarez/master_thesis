@@ -1,0 +1,63 @@
+---
+title: 'MOMP: VaR examples'
+output: html_document
+date: "2024-10-04"
+---
+
+A fairly intuitive example of Modeling of the Modeling Process can be shown with the Value-at-Risk (VaR) calculation used for financial assets. VaR is a statistical measure used to estimate the potential loss on an investment over a given time period (m) at a given confidence level (cl). Risk is defined as the degree of uncertainty of future net returns.
+
+As extensively discussed by [Abad et al. (2014)](https://www.elsevier.es/en-revista-the-spanish-review-financial-economics-332-articulo-a-comprehensive-review-value-at-S217312681300017X), VaR and especially its extensions (such as Expected Shortfall or Conditional Value-at-Risk) are ones of the most used measure in risk management, mainly by banks, intermediaries and etc. For the sake of MOMP example, the original version proposed in [Riskmetrics (1996)](https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a) with basic extensions will be considered.
+
+The confidence level will be kept at .99 and the time horizon at 10, as suggested by [Basel III requirements](https://www.bis.org/publ/bcbs265.pdf).
+
+The maximum potential loss calculated from VaR are from adverse market moves that are generally computed in a _normal market environment_. Triggers can be used to define other market conditions, as it is done in scenario analyses.
+
+The parameters free to vary are hence:
+
+- volatility: by default this calculated historically, even though MC simulations provided generally better results, due to the fact of considering scenarios and market conditions possible but not yet historically materialized.
+
+- **distribution assumption**: the very basic model assumes a normal distribution, consistently considered erroneous (See [Cont 2001](http://rama.cont.perso.math.cnrs.fr/pdf/empirical.pdf)) mainly due to the underestimation of the probability of extreme events. Thus the underlying distribution can be changed to a t-distribution by varying its degrees of freedom.
+
+![KDE vs Normal Dist](./Images/KDE_vs_Normal.png)
+* From Cont et al. (2001) *
+
+
+```{r message=FALSE, warning=FALSE}
+# Load library to retrieve updated stock data
+library(quantmod)
+
+# Download historical stock data from Apple
+getSymbols("AAPL", from = "2020-01-01", to = Sys.Date())
+
+# Calculate daily returns
+returns <- diff(log(AAPL$AAPL.Close))[-1]
+
+# Set confidence level and time horizon
+cl <- 0.99
+m <- 10  # 10-day VaR
+
+# Calculate VaR using historical simulation
+var <- quantile(returns, 1 - cl) * sqrt(m)
+
+?quantile
+
+# Convert VaR to percentage
+var_percentage <- var * 100
+
+# Print the result
+cat("Value at Risk (VaR) at", cl * 100, "% confidence level for", m, "day(s):", round(var_percentage, 2), "%\n")
+```
+
+
+Setting up the sensitivity analysis, we consider the following parameters:
+
+```{r}
+N <- 2^11
+R <- 100
+
+# Design matrix
+```
+
+
+
+

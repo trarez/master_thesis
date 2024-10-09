@@ -1,0 +1,87 @@
+---
+title: "GSA Convergence Rates"
+output: html_notebook
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library(sensobol)
+library(tidyverse)
+library(ggplot2)
+library(plotly)
+library(gridExtra)
+
+set.seed(100)
+```
+
+The computation of first-order and total-order variance-based sensitivity indices requires two elements:
+
+1. a sampling design, that means how the sample is distributed in the multidimensional space of the model parameters,
+
+2. estimators, formulas to compute the sensitivity indices.
+
+All the estimators are sample-based.
+
+The sampling designs available in the `sensobol` package are:
+
+- random sampling by specifying the command `R` in the `type` argument of the `sobol_matrices` function,
+- quasi-random sampling, by specifying the command `QRN`,
+
+- latin hypercube sampling, by specifying the command `LHS`.
+
+Instead, the estimators available in the `sensobol` package are:
+
+Jansen:
+$$\frac{\frac{1}{2N} \sum_{v=1}^{N} \left[ f(A)_v - f(A_B^{(i)})_v \right]^2}{V(y)}$$ 
+Sobol:
+$$\frac{\frac{1}{N} \sum_{v=1}^{N} f(A)_v \left[ f(A)_v - f(A_B^{(i)})_v \right]}{V(y)}$$
+Homma:
+$$\frac{V(y) - \frac{1}{N} \sum_{v=1}^{N} f(A)_v f(A_B^{(i)})_v + f_0^2}{V(y)} $$
+Saltelli:
+$$ 1 - \frac{\frac{1}{N} \sum_{v=1}^{N} f(B)_v f(B_A^{(i)})_v - f_0^2}{\frac{1}{N} \sum_{v=1}^{N} f(A)_v^2 - f_0^2} $$
+Janon:
+$$ 1 - \frac{\frac{1}{N} \sum_{v=1}^{N} f(A)_v f(A_B^{(i)})_v - f_0^2}{\frac{1}{N} \sum_{v=1}^{N} \frac{f(A_v)^2 + f(A_B^{(i)})_v^2}{2} - f_0^2} $$
+Glen:
+$$ 1 - \frac{1}{N-1} \sum_{v=1}^{N} \frac{\left[ f(A^{(i)})_v - \langle f(A^{(i)})_v \rangle \right] \left[ f(A_B^{(i)})_v - \langle f(A_B^{(i)})_v \rangle \right]}{\sqrt{V\left[ f(A)_v \right] V\left[ f(A_B^{(i)})_v \right]}} $$
+Azzini:
+$$\frac{\sum_{v=1}^{N} \left[ \left( f(B)_v - f(B_A^{(i)})_v \right)^2 + \left( f(A)_v - f(A_B^{(i)})_v \right)^2 \right]}{\sum_{v=1}^{N} \left[ \left( f(A)_v - f(B)_v \right)^2 + \left( f(B_A^{(i)})_v - f(A_B^{(i)})_v \right)^2 \right]} $$
+
+Razavi and Gupta:
+$$ \frac{E_{x^{*} \sim i} \left[ \gamma_{x^{*} \sim i}(h_i) \right] + E_{x^{*}_i \sim i} \left[ C_{x^{*}_i \sim i}(h_i) \right]}{V(y)}$$
+
+
+
+```{r}
+params <- c("x", "y")
+N <- 2^8
+a <- plot(sobol_matrices(N = N, params = params, type = "QRN"), 
+     pch = 20)
+```
+
+```{r}
+params <- c("x", "y")
+N <- 2^8
+b <- plot(sobol_matrices(N = N, params = params, type = "R"), 
+     pch = 20)
+```
+```{r}
+params <- c("x", "y")
+N <- 2^10
+
+# Create a function to generate the plot
+create_sobol_plot <- function(type) {
+  data <- as.data.frame(sobol_matrices(N = N, params = params, type = type))
+  ggplot(data, aes(x = x, y = y)) +
+    geom_point(size = 1) +
+    theme_minimal() +
+    ggtitle(paste(type)) +
+    coord_fixed(ratio = 1)  # This ensures square aspect ratio
+}
+
+# Create the plots
+a <- create_sobol_plot("QRN")
+c <- create_sobol_plot("LHS")
+
+# Arrange the plots side by side
+grid.arrange(a, c, ncol = 2)
+```
+

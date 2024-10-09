@@ -32,7 +32,35 @@
         a:hover {
             text-decoration: underline;
         }
+
+        .r-markdown-link {
+            display: flex;
+            align-items: center;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .r-markdown-link a {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #0066cc;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+        
+        .r-markdown-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .rstudio-logo {
+            width: 30px;
+            height: auto;
+        }
+
     </style>
+    
 </head>
 <body>
     <h1>Final Project Page on Global Sensitivity Analysis</h1>
@@ -65,12 +93,9 @@ Different sampling techniques have been tried as well, such as random-uniformly,
 In some cases, scatterplots of model inputs against the model output have been generated, as a tool to assess the sensitivity of a single input/factor variable.
 For first-order and total-order sensitivity indices results, bootstrapping, confidence intervals and the assessment of effective dimensions are discussed.</p>
     <ul>
-<<<<<<< HEAD
+
         <li>Navigate the rendered script from here: <a href="Variance-Based Methods Tests/Vb_methods_index.html">Basic GSA Applications</a></li>
-=======
-        <li>Navigate the rendered script from here: <a href="https://github.com/trarez/trarez.github.io/blob/main/Use%20of%20Triggers/Use%20of%20triggers.nb.html">Basic GSA Applications</a></li>
->>>>>>> ec9f9a45a9b196726742bf94d924fe4d2ef840c5
-    </ul>
+
 
     <h2>3. Modelling of the Modelling Process</h2>
     <p>Moving beyond the basic Variance-based GSA applications, the modelling of the modelling process (MOMP) is explored. Also called “multiverse analysis”, this involves the computation of assumptions, inner beliefs and eventual biases of researchers and then the study of their impact (sensitivity analysis) on the final output.
@@ -89,9 +114,14 @@ A more complex example involves the time series volatility models. A trigger is 
     </ul>
 
     <h2>5. GSA x ML: An Extension of VIM in RF</h2>
-    <p>The final section has its rationale in the current trend of explainability in Machine Learning. Ranking the variable importance (VI) from Machine Learning models is a pivotal aspect in this emerging context. The ML sub-field of inquiry is about Decision Trees. An analysis of the VI methodologies in this sub-field is performed (CART, RF, Conditional RF and Sobol MDA). Finally, a novel application that merges GSA and RF is discussed, tested and eventually corroborated with the use of Root Mean Squared Error in variable importance ranking.</p>
+    <p>The section has its rationale in the current trend of explainability in Machine Learning. Ranking the variable importance (VI) from Machine Learning models is a pivotal aspect in this emerging context. The ML sub-field of inquiry is about Decision Trees. An analysis of the VI methodologies in this sub-field is performed (CART, RF, Conditional RF and Sobol MDA). Finally, a novel application that merges GSA and RF is discussed, tested and eventually corroborated with the use of Root Mean Squared Error in variable importance ranking.</p>
     <ul>
         <li>Navigate the rendered script from here: <a href="Enhancing VI in RF with GSA/GSA_in_ML_index.html">GSA x ML: VIM in RF Extension.</a></li>
     </ul>
+
+    <h2>6. Conclusions</h2>
+    <p>This section provides an overview of the current and future state of Global Sensitivity Analysis (GSA), with a particular focus on its untapped potential. Additionally, it highlights existing applications and discusses opportunities for further exploration.</p>
+
+
 </body>
 </html>
