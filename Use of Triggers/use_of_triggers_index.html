@@ -3,113 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Use of Triggers in SDDR Problems</title>
+    <title>MOMP: Use of Triggers</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.js"></script>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-        }
-        h1 {
-            color: #333;
-        }
-        h2 {
-            color: #666;
-        }
-        ul {
-            list-style-type: none;
-            padding-left: 20px;
-        }
-        a {
-            color: #0066cc;
-            text-decoration: none
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .r-markdown-link {
-            display: flex;
-            align-items: center;
-            background-color: #f0f0f0;
-            padding: 10px;
-            border-radius: 5px;
-            margin: 20px 0;
-        }
-        
-        .r-markdown-link a {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #0066cc;
-            text-decoration: none;
-            margin-left: 10px;
-        }
-        
-        .r-markdown-link a:hover {
-            text-decoration: underline;
-        }
-        
-        .rstudio-logo {
-            width: 30px;
-            height: auto;
-        }
-
-    </style>
-
-
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
     <h1>Modelling of the Modelling Process: Use of Triggers</h1>
 
     <p>This section explores how triggers can be utilized to automate and streamline the process of analyzing the problems, enhancing reproducibility, efficiency and robustness in research.</p>
 
-    <h2>1. Introduction to Triggers in Research Automation</h2>
+    <h2>1. Introduction</h2>
 
 
-    <p>It is appropriate in modelling studies to consider multiple candidate models that differ
-        in their assumptions or specifications. A particularly radical version of this approach is the
-        “modelling of the modelling process” proposed by Piano et al.. This exploration can be
-        performed in a Monte Carlo framework, as discussed in Kroese et al., by defining random
-        “triggers” that determine the model to be followed in each simulation. In this way,
-        we can combine the predictions from these models while accounting simultaneously for the
-        uncertainty associated with each model’s parameters.</p>
+    <p>As already known from the previous chapter, <i>global sensitivity analysis</i> examines the model output sensitivity when varying all uncertain inputs <i>simultaneously</i> across their entire value range. An extension of GSA can be performed on sample assumptions made in the course of a specific analysis, simulating an analysis done by multiple teams/researchers tackling the same (unspecified) problem. A <i>robustification</i> is hence performed by varying assumptions so that an uncertainty analysis (UA) and sensitivity analysis (SA) can be performed on these variations. This is essentially what <i>Modelling of the Modelling Process</i> is. The MOMP can be performed in a Montecarlo framework, by defining random triggers that determine the model to be followed in each simulation. In this way, predictions are combined from these models while accounting simultaneously for the uncertainty associated with each model's parameters. Random triggers can be then considered as source of added uncertainty. At each iteration combination of triggers, these are sampled randomly in an independent way, leading to a specific identifiable model.</p>
+    <p>It is appropriate in modelling studies to consider multiple candidate models that differ in their assumptions or specifications. A particularly radical version of this approach is the "modelling of the modelling process" proposed by Piano et al.. This exploration can be performed in a Monte Carlo framework, as discussed in Kroese et al., by defining random "triggers" that determine the model to be followed in each simulation. In this way, we can combine the predictions from these models while accounting simultaneously for the uncertainty associated with each model's parameters.</p>
 
-    <h2>2. Use of triggers in Same Data, Different Researchers contexts</h2>
-    <ul>
-        <li>Data Upload Triggers: Initiate analysis when new data is uploaded</li>
-        <li>Time-Based Triggers: Schedule regular reanalysis of datasets</li>
-        <li>Version Control Triggers: Activate when changes are made to analysis scripts</li>
-        <li>Conditional Triggers: Based on specific data characteristics or preliminary results</li>
-    </ul>
+    <h2>2. Trigger implementation with Analytical Functions</h2>
 
-    <h2>3. Trigger implementation with Analytical Functions</h2>
+    <div class="two-pane">
+        <div class="pane left-pane">
+            <p> This first R notebook deals with basic examples and triggers usage for analytical functions, i.e. functions we already know the indices results and are computationally easy to compute. In this case, the "best" only indices for Si (<i>"saltelli"</i>) and Ti (<i>"jansen"</i>) are used.</p>
+        </div>
+        <div class="pane right-pane">
+            <iframe src="Use-of-triggers.html"></iframe>
+        </div>
+    </div>    
 
     <p class="r-markdown-link">
         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAx5hTJjeIWJA7pmVzHinb2xC_GDI7OqCjw&s" alt="RStudio Logo" class="rstudio-logo">
-        <a href="Use of triggers.nb.html">R Markdown here </a>
+        <a href="Use of triggers.nb.html">Download the R Markdown here </a>
     </p>
 
-    <p>Strategies for integrating triggers into research pipelines to ensure consistency across different researchers:</p>
+    <h2>3. Trigger implementation in Risk Managements settings: Value-at-Risk models</h2>
 
-    <h2>4. Trigger implementation in Risk Managements settings (Value-at-Risk) models</h2>
+    <div class="two-pane">
+        <div class="pane left-pane">
+            <p> <p>A fairly intuitive example of Modeling of the Modeling Process can be shown with the Value-at-Risk (VaR) calculation used for financial assets. VaR is a statistical measure used to estimate the potential loss on an investment over a given time period (m) at a given confidence level (cl). Risk is defined as the degree of uncertainty of future net returns.</p>
+
+            <p>As extensively discussed by <a href="https://www.elsevier.es/en-revista-the-spanish-review-financial-economics-332-articulo-a-comprehensive-review-value-at-S217312681300017X">Abad et al. (2014)</a>, VaR and especially its extensions (such as Expected Shortfall or Conditional Value-at-Risk) are ones of the most used measure in risk management, mainly by banks, intermediaries and etc. For the sake of MOMP example, the original version proposed in <a href="https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a">Riskmetrics (1996)</a> with basic extensions will be considered.</p>
+            </p>
+        </div>
+        <div class="pane right-pane">
+            <iframe src="VaR-MOMP.html"></iframe>
+        </div>
+    </div>    
 
     <p class="r-markdown-link">
         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAx5hTJjeIWJA7pmVzHinb2xC_GDI7OqCjw&s" alt="RStudio Logo" class="rstudio-logo">
-        <a href="VaR-MOMP.html">R Markdown here</a>
+        <a href="VaR-MOMP.html">Download the R Markdown here</a>
     </p>
 
-    <h2>5. Trigger implementation in more complex models: T-GARCH vs GJR-GARCH models</h2>
+    <h2>4. Trigger implementation in more complex models: T-GARCH and GJR-GARCH models</h2>
+
+    <div class="two-pane">
+        <div class="pane left-pane">
+            <p> <p>GARCH (Generalized AutoRegressive Conditional Heteroskedasticity) modelling is a statistical approach used to analyze and forecast volatility in time series data.</p>
+
+            <p>A generic GARCH(m, s) model is defined as:</p>
+            
+            <p>$$ \sigma_t^2 = \alpha_0 + \sum_{i=1}^{m} \alpha_i a_{t-i}^2 + \sum_{j=1}^{s} \beta_j \sigma_{t-j}^2 $$</p>
+            
+            <p>where:</p>
+            
+            <ul>
+                <li>$$ a_t = \sigma_t \epsilon_t $$</li>
+                <li>$$ \alpha_0 > 0, \alpha_i \geq 0, \beta_j \geq 0 $$</li>
+                <li>$$ \sum_{i=1}^{max(m, s)} (\alpha_i + \beta_i) < 1 $$</li>
+            </ul>
+            
+            <p>These are the <em>stability conditions</em>.</p>
+            
+            <p>These model can be extended to take into account volatility asymmetries, especially leverage effects, where negative shocks have a different impact on volatility than positive shocks of the same magnitude.</p>
+            
+            <p>The extensions are the <strong>GJR-GARCH</strong> and <strong>T-GARCH</strong> models.</p>
+            
+            <p>The GJR-GARCH model is defined as:</p>
+            
+            <p>$$ \sigma_t^2 = \alpha_0 + \sum_{i=1}^{m} \alpha_i a_{t-i}^2 + \sum_{j=1}^{s} \beta_j \sigma_{t-j}^2 + \sum_{k=1}^{s} \gamma_k a_{t-k}^2 I_{t-k} $$</p>
+            
+            <p>and the T-GARCH model is defined as:</p>
+            
+            <p>$$ \sigma_t^2 = \alpha_0 + \sum_{i=1}^{m} \alpha_i |a_{t-i}| + \sum_{j=1}^{s} \beta_j |\sigma_{t-j}| + \sum_{k=1}^{s} \gamma_k |a_{t-k}| I_{t-k} $$</p>
+            
+            <p>$I_{t-k}$ is an indicator function function that takes values 1 if the past residuals negative and equal to 0 if the past residual is non-negative.</p>
+            
+            <p>These models can be efficiently represented as:</p>
+            
+            <p>$$\sigma_t^2 = \alpha_0 + \sum_{i=1}^{m} \alpha_i |a_{t-i}|^c + \sum_{j=1}^{s} \beta_j |\sigma_{t-j}|^c + \sum_{k=1}^{s} \gamma_k |a_{t-k}|^c I_{t-k}$$</p>
+            
+            <p>c can take value 1 or 2, depending on the model:</p>
+            
+            <ul>
+                <li>when c = 2, the model represents the GJR-GARCH model,</li>
+                <li>when c = 1, the model represents the T-GARCH model.</li>
+            </ul>
+            
+            <p>Hence, c can be considered as a global sensitivity analysis trigger that could help us in ...</p>
+            
+            <p>To make the example simple, we start by forecasting a single value in the future (the so-called "one-step ahead forecast") for the conditional variance of the stock returns, one for each distribution.</p>
+        </div>
+        <div class="pane right-pane">
+            <iframe src=""></iframe>
+        </div>
+    </div>    
 
     <p class="r-markdown-link">
         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAx5hTJjeIWJA7pmVzHinb2xC_GDI7OqCjw&s" alt="RStudio Logo" class="rstudio-logo">
-        <a href="Triggers_in_GARCH.nb.html">R Markdown here</a>
+        <a href="Triggers_in_GARCH.nb.html">Download the R Markdown here</a>
     </p>
+
+    <h2>5. The potentiality of triggers in Same Data, Different Researchers problems</h2>
+
+    <p> A current field of research methodology deals with the substantial variance in research results of a study when the same question is posed to different researchers. The study of reference of same data, different researchers is <a href="https://www.pnas.org/doi/10.1073/pnas.2203150119">Breznau et al. (2022)</a>. </p>
+
+    <h2>6. Bibliography</h2>
 
     <p><a href="../index.html">Return to Main Page</a></p>
+
+    <script>
+        window.addEventListener('load', function() {
+            MathJax.typeset();
+        });
+    </script>
 </body>
 </html>

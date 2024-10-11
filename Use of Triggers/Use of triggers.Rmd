@@ -1,6 +1,8 @@
 ---
-title: "Use of Triggers for MOMP: a tutorial"
-output: html_notebook
+title: 'Use of Triggers for MOMP: a tutorial'
+output:
+  html_document:
+    df_print: paged
 ---
 
 As already known from the previous notebooks, *global sensitivity analysis* examines the model output sensitivity when varying all uncertain inputs *simultaneously* across their entire value range. 

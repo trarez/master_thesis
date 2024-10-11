@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,65 +9,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.js"></script>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-        }
-        h1 {
-            color: #333;
-        }
-        h2 {
-            color: #666;
-        }
-        ul {
-            list-style-type: none;
-            padding-left: 20px;
-        }
-        a {
-            color: #0066cc;
-            text-decoration: none
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .r-markdown-link {
-            display: flex;
-            align-items: center;
-            background-color: #f0f0f0;
-            padding: 10px;
-            border-radius: 5px;
-            margin: 20px 0;
-        }
-        
-        .r-markdown-link a {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #0066cc;
-            text-decoration: none;
-            margin-left: 10px;
-        }
-        
-        .r-markdown-link a:hover {
-            text-decoration: underline;
-        }
-        
-        .rstudio-logo {
-            width: 30px;
-            height: auto;
-        }
-
-    </style>
-
-    
+    <link rel="stylesheet" href="../styles.css">
 </head>
+
 <body>
     <h1>Basic Global Sensitivity Analysis Applications</h1>
 
-    <p>This section explores fundamental applications of Global Sensitivity Analysis (GSA) using benchmark functions and various sensitivity indices.</p>
+    <p>This chapter is devoted to the most known and used class of GSA techniques known as <b>Variance-based</b> methods.</p>
 
     <h2>1. Introduction to GSA Benchmark Functions</h2>
     <p>Overview of commonly used benchmark functions in GSA literature:</p>
@@ -76,31 +25,37 @@
         <a href="GSA Various Function.nb.html">R Markdown here</a>
     </p>
 
-    <td> 
-        <ul> 
-            <li>Bateman Function:
-                <div class="formula" id="bateman-formula"></div>
-            </li>
-            <li>Sobol G Function:
-                <div class="formula" id="sobol-g-formula"></div>
-            </li> 
-            <li>Sobol G* Function:
-                <div class="formula" id="sobol-g-star-formula"></div>
-            </li> 
-            <li>K Function:
-                <div class="formula" id="k-function-formula"></div>
-            </li> 
-            <li>Liu Function:
-                <div class="formula" id="liu-formula"></div>
-            </li> 
-            <li>Ishigami Function:
-                <div class="formula" id="ishigami-formula"></div>
-            </li> 
-            <li>Morris Function:
-                <div class="formula" id="morris-formula"></div>
-            </li>
-        </ul>
-    </td>
+    
+    <div class="function-list">
+        <div class="function-item">
+            <span class="function-name">Bateman Function:</span>
+            <div class="formula" id="bateman-formula"></div>
+        </div>
+        <div class="function-item">
+            <span class="function-name">Sobol G Function:</span>
+            <div class="formula" id="sobol-g-formula"></div>
+        </div>
+        <div class="function-item">
+            <span class="function-name">Sobol G* Function:</span>
+            <div class="formula" id="sobol-g-star-formula"></div>
+        </div>
+        <div class="function-item">
+            <span class="function-name">K Function:</span>
+            <div class="formula" id="k-function-formula"></div>
+        </div>
+        <div class="function-item">
+            <span class="function-name">Liu Function:</span>
+            <div class="formula" id="liu-formula"></div>
+        </div>
+        <div class="function-item">
+            <span class="function-name">Ishigami Function:</span>
+            <div class="formula" id="ishigami-formula"></div>
+        </div>
+        <div class="function-item">
+            <span class="function-name">Morris Function:</span>
+            <div class="formula" id="morris-formula"></div>
+        </div>
+    </div>
 
     <h2>2. Uncertainty Analysis (UA)</h2>
     <p>Techniques for performing uncertainty analysis on benchmark functions:</p>

@@ -1,14 +1,9 @@
 ---
 title: 'MOMP: VaR examples'
 output: html_document
-date: "2024-10-04"
 ---
 
-A fairly intuitive example of Modeling of the Modeling Process can be shown with the Value-at-Risk (VaR) calculation used for financial assets. VaR is a statistical measure used to estimate the potential loss on an investment over a given time period (m) at a given confidence level (cl). Risk is defined as the degree of uncertainty of future net returns.
-
-As extensively discussed by [Abad et al. (2014)](https://www.elsevier.es/en-revista-the-spanish-review-financial-economics-332-articulo-a-comprehensive-review-value-at-S217312681300017X), VaR and especially its extensions (such as Expected Shortfall or Conditional Value-at-Risk) are ones of the most used measure in risk management, mainly by banks, intermediaries and etc. For the sake of MOMP example, the original version proposed in [Riskmetrics (1996)](https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a) with basic extensions will be considered.
-
-The confidence level will be kept at .99 and the time horizon at 10, as suggested by [Basel III requirements](https://www.bis.org/publ/bcbs265.pdf).
+For this coding example, the confidence level will be kept at .99 and the time horizon at 10, as suggested by [Basel III requirements](https://www.bis.org/publ/bcbs265.pdf).
 
 The maximum potential loss calculated from VaR are from adverse market moves that are generally computed in a _normal market environment_. Triggers can be used to define other market conditions, as it is done in scenario analyses.
 

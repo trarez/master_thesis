@@ -1,52 +1,9 @@
 ---
 title: "Use of Triggers in GARCH modelling"
-output: html_notebook
+output:
+  html_document:
+    df_print: paged
 ---
-
-## Use of triggers in GARCH modelling
-
-GARCH (Generalized AutoRegressive Conditional Heteroskedasticity) modelling is a statistical approach used to analyze and forecast volatility in time series data.
-
-A generic GARCH(m, s) model is defined as: 
-
-$$ \sigma_t^2 = \alpha_0 + \sum_{i=1}^{m} \alpha_i a_{t-i}^2 + \sum_{j=1}^{s} \beta_j \sigma_{t-j}^2 $$
-
-where:
-
-- $a_t = \sigma_t \epsilon_t$;
-
-- $\alpha_0 > 0, \alpha_i \geq 0, \beta_j \geq 0$;
-
-- $\sum_{i=1}^{max(m, s)} (\alpha_i + \beta_i) < 1$
-
-These are the _stability conditions_.
-
-These model can be extended to take into account volatility asymmetries, especially leverage effects, where negative shocks have a different impact on volatility than positive shocks of the same magnitude.
-
-The extensions are the **GJR-GARCH** and **T-GARCH** models.
-
-The GJR-GARCH model is defined as:
-
-$$ \sigma_t^2 = \alpha_0 + \sum_{i=1}^{m} \alpha_i a_{t-i}^2 + \sum_{j=1}^{s} \beta_j \sigma_{t-j}^2 + \sum_{k=1}^{s} \gamma_k a_{t-k}^2 I_{t-k} $$
-and the T-GARCH model is defined as:
-
-$$ \sigma_t^2 = \alpha_0 + \sum_{i=1}^{m} \alpha_i |a_{t-i}| + \sum_{j=1}^{s} \beta_j |\sigma_{t-j}| + \sum_{k=1}^{s} \gamma_k |a_{t-k}| I_{t-k} $$
-
-$I_{t-k}$ is an indicator function function that takes values 1 if the past residuals negative and equal to 0 if the past residual is non-negative.
-
-These models can be efficiently represented as:
-
-$$\sigma_t^2 = \alpha_0 + \sum_{i=1}^{m} \alpha_i |a_{t-i}|^c + \sum_{j=1}^{s} \beta_j |\sigma_{t-j}|^c + \sum_{k=1}^{s} \gamma_k |a_{t-k}|^c I_{t-k}$$
-c can take value 1 or 2, depending on the model:
-
-- when c = 2, the model represents the GJR-GARCH model,
-- when c = 1, the model represents the T-GARCH model.
-
-Hence, c can be considered as a global sensitivity analysis trigger that could help us in ...
-
-To make the example simple, we start by forecasting a single value in the future (the so-called "one-step ahead forecast") for the conditional variance of the stock returns, one for each distribution.
-
-
 
 ## GJR-GARCH and T-GARCH volatility modelling: coding
 
@@ -64,14 +21,18 @@ the AR-MA orders, that govern the mean equation, fixed to are (0,0).
 
 To avoid over-complicating the code, we shorten the coefficient parameter space to 0.24999, so in the "worst-case" scenario the sum of the coefficients in GARCH(2,2) is less than 1, thus respecting the stability conditions.
 
-We use the Microsoft stock data from 2010 to August 2024.
+Microsoft stock data from 2010 to August 2024 are used and deployed using the quantmod package.
 ```{r warning=FALSE, include=FALSE, paged.print=TRUE}
 # Download Microsoft stock data
+library(quantmod)
+library(rugarch)
+library(sensobol)
+
 getSymbols("MSFT", from = "2010-01-01", to = "2024-08-31")
 
 # Calculate returns
 returns <- diff(log(MSFT$MSFT.Close))
-returns <- returns[-1]  # Remove the first NA value
+returns <- returns[-1]  # romove the 1st obs due to differencing
 ```
 
 The model is specified...
@@ -219,8 +180,6 @@ as.double(computation_time/10)
 
 An attempt to parallelize the computation of the forecast vector is made. For this purpose, the packages `foreach`, `parallel` and `doParallel` are used.
 ```{r message=FALSE, warning=FALSE, paged.print=FALSE}
-install_if_missing(c( "foreach", "parallel", "doParallel"))
-
 library(foreach)
 library(parallel)
 library(doParallel)
@@ -283,11 +242,13 @@ run_garch_model <- function(row) {
   }
 }
 
-# Apply the function to each row of the matrix
-results <- apply(mat, 1, run_garch_model)
+# Computational burden too high
 
-# Add results to the original matrix
-mat$GARCH_AIC <- results
-
-unique(mat$GARCH_AIC)
+# # Apply the function to each row of the matrix
+# results <- apply(mat, 1, run_garch_model)
+# 
+# # Add results to the original matrix
+# mat$GARCH_AIC <- results
+# 
+# unique(mat$GARCH_AIC)
 ```

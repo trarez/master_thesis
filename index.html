@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,68 +9,20 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.11.1/dist/katex.min.js"></script>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-        }
-        h1 {
-            color: #333;
-        }
-        h2 {
-            color: #666;
-        }
-        ul {
-            list-style-type: none;
-            padding-left: 20px;
-        }
-        a {
-            color: #0066cc;
-            text-decoration: none
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .r-markdown-link {
-            display: flex;
-            align-items: center;
-            background-color: #f0f0f0;
-            padding: 10px;
-            border-radius: 5px;
-            margin: 20px 0;
-        }
-        
-        .r-markdown-link a {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #0066cc;
-            text-decoration: none;
-            margin-left: 10px;
-        }
-        
-        .r-markdown-link a:hover {
-            text-decoration: underline;
-        }
-        
-        .rstudio-logo {
-            width: 30px;
-            height: auto;
-        }
-
-    </style>
+    <link rel="stylesheet" href="styles.css">
     
 </head>
 <body>
     <h1>Final Project Page on Global Sensitivity Analysis</h1>
 
-    <p>The final project for the master's degree involves an extensive knowledge, understanding, and application of Global Sensitivity Analysis (GSA). 
+    <p>The final project for the master's degree involves an extensive knowledge, understanding, and application of Global Sensitivity Analysis (GSA).
         It also contributes to the novel application of GSA as an improvement of the Variable Importance measures in Random Forest applications, as proposed by Vannucci et al. (2024).
     </p>
 
     <h2>1. The Theory and the Tools</h2>
+
+    <p>Global sensitivity analysis is <i>"the study of how the uncertainty in the output of a model can be apportioned to different sources of uncertainty in the model input"</i> (Saltelli 2002).</p>
+    
 
     <p></p>
 
@@ -79,20 +32,11 @@
 
     <h2>2. Basic GSA Applications</h2>
     <p> 
-        The Global Sensitivity Analysis literature has developed a series of benchmark functions to test the performance of the different sampling designs, SA indices estimators or even new SA methodologies. These have analytical solutions for the indices, thus giving the opportunity to compare the results and convergence rates. 
-        <td> <ul> 
-        <li>- Bateman Function;</li>
-        <li>- Sobol G Function;</li> 
-        <li>- Sobol G* Function;</li> 
-        <li>- K Function;</li> 
-        <li>- Liu Function;</li> 
-        <li>- Hishigami Function;</li> 
-        <li>- Morris Function</li> </ul> </td>
-For each function, uncertainty analyses (UA) have been performed. Beyond these, first (Si) and total-order sensitivity (STi) indices have been calculated and properly plotted. Different combinations of first-order and total-order sensitivity indices have been calculated for some functions, such as “Jansen 1999”, “Homma 1996” and “Sobol 2007” for first-order sensitivity indices. It is shown in what sense and how “Jansen 1999” is better than “Homma 1996” and “Sobol 2007”, also by comparing convergence rates and their plots. <br> Computation times have also been measured to provide a rough assessment of the cost-complexity of indices computation.
-Different sampling techniques have been tried as well, such as random-uniformly, LHS and Quasi-Random.
-In some cases, scatterplots of model inputs against the model output have been generated, as a tool to assess the sensitivity of a single input/factor variable.
-For first-order and total-order sensitivity indices results, bootstrapping, confidence intervals and the assessment of effective dimensions are discussed.</p>
-    <ul>
+        The Global Sensitivity Analysis literature has developed a series of benchmark functions to test the performance of different sampling designs, SA indices estimators or even new SA methodologies. These have analytical solutions for the indices, thus giving the opportunity to compare the results and convergence rates. 
+        <br>For each function, uncertainty analyses (UA) have been performed. Beyond these, first (Si) and total-order sensitivity (STi) indices have been calculated and properly plotted. Different combinations of first-order and total-order sensitivity indices have been calculated for some functions, such as “Jansen 1999”, “Homma 1996” and “Sobol 2007” for first-order sensitivity indices. It is shown in what sense and how “Jansen 1999” is better than “Homma 1996” and “Sobol 2007”, also by comparing convergence rates and their plots. <br> Computation times have also been measured to provide a rough assessment of the cost-complexity of indices computation.
+        Different sampling techniques have been tried as well, such as random-uniformly, LHS and Quasi-Random.
+        In some cases, scatterplots of model inputs against the model output have been generated, as a tool to assess the sensitivity of a single input/factor variable.
+        For first-order and total-order sensitivity indices results, bootstrapping, confidence intervals and the assessment of effective dimensions are discussed.</p>
 
         <li>Navigate the rendered script from here: <a href="Variance-Based Methods Tests/Vb_methods_index.html">Basic GSA Applications</a></li>
 
