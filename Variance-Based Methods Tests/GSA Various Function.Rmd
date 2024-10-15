@@ -1,32 +1,25 @@
 ---
-title: "GSA on some functions: K-Function, Ishigami, Liu, Sobol' G, Morris"
+title: "Coding GSA on some functions with analytical results: Sobol' G, Sobol' G*, K-Function, Ishigami, Liu, Morris"
 output: html_notebook
 editor_options: 
   markdown: 
     wrap: 72
 ---
 
-## Introduction
+The libraries are loaded and the seed is set for reproducibility. The `sensobol` package is used for the sensitivity analysis, while `ggplot2` and `tidyverse` are used for data visualization and manipulation.
+The GSA parameters are set beforehand, because are general for every function.
 
-```{r message=FALSE, warning=FALSE, include=FALSE}
+```{r}
 library(ggplot2)
-library(sensobol)
-library(tidyverse)
-library(data.table)
+load_packages(c("sensobol", "ggplot2", "tidyverse"))
 
 set.seed(10)
 
-N <- 4096 <- 2^12 # number of samples
+N <- 2^12 # number of samples
 R <- 100 # number of bootstrap replicates
 type <- "norm" # type of bootstrap
 conf <- 0.95 # confidence level for bootstrapping
 ```
-
-In this notebook, Variance-based GSA will be performed for different functions. 
-These functions are used to benchmark SA tools, because they have analytical solutions for the variance-based sensitivity indices. These solutions will be the baseline comparison for the results obtained with numerical methods, such as the ones in the `sensobol` package. 
-All the sensitivity analyses will be performed with a fixed number of samples (N = 4096 = 2^12).
-
-Most of the functions are retrieved from [**"A sensitivity analysis of the PAWN sensitivity index"**](https://www.sciencedirect.com/science/article/pii/S1364815219306607), by Puy A., Lo Piano S., Saltelli A. In this paper, these are used to test a Sensitivity Analysis method called PAWN.
 
 ## K-Function
 

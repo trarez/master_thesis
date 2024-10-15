@@ -20,81 +20,160 @@
     <h2>1. Introduction to GSA Benchmark Functions</h2>
     <p>Overview of commonly used benchmark functions in GSA literature:</p>
 
-    <p class="r-markdown-link">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAx5hTJjeIWJA7pmVzHinb2xC_GDI7OqCjw&s" alt="RStudio Logo" class="rstudio-logo">
-        <a href="GSA Various Function.nb.html">R Markdown here</a>
-    </p>
+    <div class="two-pane">
+        <div class="pane left-pane">
+            <p> The Bateman equation is one example where sensitivity analysis can be performed. <br>
+                It is a mathematical model describing abundances and activities in a decay chain as a function of time, based on the decay rates (specific for every type of element) and initial abundances. <br>
+                The Bateman equation is characterized by the absence of feedbacks, hence making it and the sensitivity analysis easier to perform and assess.  </p>
+                
+                <div class="function-item">
+                    <div class="formula" id="bateman-system-formula"></div>
+                </div>
+                
+                <p> Bateman found a formula for the amounts by taking the Laplace transformation of the variables. </p>
+                
+                <div class="function-item">
+                    <div class="formula" id="bateman-master-equation"></div>
+                </div>
 
-    
-    <div class="function-list">
-        <div class="function-item">
-            <span class="function-name">Bateman Function:</span>
-            <div class="formula" id="bateman-formula"></div>
+                <!--  
+                ## 2. Sensitivity Analysis and Indices
+                
+                We are interested in the first and total sensitivity indices.
+                
+                From our generic model:
+                $$Y = f(X_1, X_2, \dots, X_k)$$
+                
+                and the variance decomposition formula:
+                $$E_Xi (V_{X \sim i}(Y|X_i)) + V_{Xi}(E_{X \sim i}(Y|X_i)) = V(Y)$$
+                
+                we derive the first-order sensitivity index:
+                $$S_i = \frac{V_{Xi}(E_{X \sim i}(Y|X_i))}{V(Y)}$$
+                
+                and the total-order sensitivity index:
+                $$S_{Ti} = 1 - \frac{V(E(Y|X_{\sim i}))}{V(Y)} = \frac{E(V(Y|X_{\sim i}))}{V(Y)}$$
+                
+                If a model is additive:
+                $$\sum_i V_{Xi} (E_{X \sim i}(Y|X_i)) = V(Y)$$ -->
         </div>
-        <div class="function-item">
-            <span class="function-name">Sobol G Function:</span>
-            <div class="formula" id="sobol-g-formula"></div>
-        </div>
-        <div class="function-item">
-            <span class="function-name">Sobol G* Function:</span>
-            <div class="formula" id="sobol-g-star-formula"></div>
-        </div>
-        <div class="function-item">
-            <span class="function-name">K Function:</span>
-            <div class="formula" id="k-function-formula"></div>
-        </div>
-        <div class="function-item">
-            <span class="function-name">Liu Function:</span>
-            <div class="formula" id="liu-formula"></div>
-        </div>
-        <div class="function-item">
-            <span class="function-name">Ishigami Function:</span>
-            <div class="formula" id="ishigami-formula"></div>
-        </div>
-        <div class="function-item">
-            <span class="function-name">Morris Function:</span>
-            <div class="formula" id="morris-formula"></div>
+        <div class="pane right-pane">
+            <iframe src="GSA-on-Bateman-Equations.html"></iframe>
         </div>
     </div>
+    
+    <p class="r-markdown-link">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAx5hTJjeIWJA7pmVzHinb2xC_GDI7OqCjw&s" alt="RStudio Logo" class="rstudio-logo">
+        <a href="Use of triggers.nb.html">Download the R Markdown here </a>
+    </p>
+
+    <div class="two-pane">
+        <div class="pane left-pane">
+
+            <p> <h2>Variance-based GSA Benchmarking</h2>
+
+                <p>In this section, we will perform Variance-based Global Sensitivity Analysis (GSA) on various benchmark functions. These functions are specifically chosen for benchmarking Sensitivity Analysis (SA) tools because they have known analytical solutions for variance-based sensitivity indices. These analytical solutions serve as a baseline for comparing results obtained through numerical methods, such as those implemented in the <code>sensobol</code> package.</p>
+                
+                <p>Benchmark functions:</p>
+                <ul>
+                    <li>- Sobol Function</li>
+                    <li>- Sobol G* Function</li>
+                    <li>- K Function</li>
+                    <li>- Liu Function</li>
+                    <li>- Ishigami Function</li>
+                    <li>- Morris Function</li>
+                </ul>
+
+                <ul>
+                    <li>All sensitivity analyses will be conducted using a fixed number of samples (N = 4096 = 2^12).</li>
+                    <li>Most benchmark functions are sourced from the paper <a href="https://www.sciencedirect.com/science/article/pii/S1364815219306607" target="_blank"><strong>"A sensitivity analysis of the PAWN sensitivity index"</strong></a> by Puy A., Lo Piano S., and Saltelli A.</li>
+                    <li>In the original paper, these functions were used to evaluate a Sensitivity Analysis method called PAWN, performing a so-called "sensitivity analysis of sensitivity methods".</li>
+                </ul>
+                
+                <p>We will use these benchmark functions to:</p>
+                <ol>
+                    <li>- Demonstrate the application of Variance-based GSA techniques</li>
+                    <li>- Compare numerical results against known analytical solutions</li>
+                    <li>- Evaluate the performance and accuracy of the <code>sensobol</code> package</li>
+                </ol>
+                
+                <p>This benchmarking process will provide insights into the effectiveness and reliability of different SA methods across various function types and complexities.</p>
+
+                <div class="function-item">
+                    <div class="formula" id="sobol-g-formula"></div>
+                </div>
+                
+                <div class="function-item">
+                    <div class="formula" id="bateman-master-equation"></div>
+                </div>
+
+                <!--  
+                ## 2. Sensitivity Analysis and Indices
+                
+                We are interested in the first and total sensitivity indices.
+                
+                From our generic model:
+                $$Y = f(X_1, X_2, \dots, X_k)$$
+                
+                and the variance decomposition formula:
+                $$E_Xi (V_{X \sim i}(Y|X_i)) + V_{Xi}(E_{X \sim i}(Y|X_i)) = V(Y)$$
+                
+                we derive the first-order sensitivity index:
+                $$S_i = \frac{V_{Xi}(E_{X \sim i}(Y|X_i))}{V(Y)}$$
+                
+                and the total-order sensitivity index:
+                $$S_{Ti} = 1 - \frac{V(E(Y|X_{\sim i}))}{V(Y)} = \frac{E(V(Y|X_{\sim i}))}{V(Y)}$$
+                
+                If a model is additive:
+                $$\sum_i V_{Xi} (E_{X \sim i}(Y|X_i)) = V(Y)$$ -->
+        </div>
+        <div class="pane right-pane">
+            <iframe src="GSA Various Function.nb.html"></iframe>
+        </div>
+    </div> 
+
+    <p class="r-markdown-link">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAx5hTJjeIWJA7pmVzHinb2xC_GDI7OqCjw&s" alt="RStudio Logo" class="rstudio-logo">
+        <a href="Use of triggers.nb.html">Download the R Markdown here </a>
+    </p>
 
     <h2>2. Uncertainty Analysis (UA)</h2>
     <p>Techniques for performing uncertainty analysis on benchmark functions:</p>
     <ul>
-        <li>Monte Carlo simulations</li>
-        <li>Latin Hypercube Sampling (LHS)</li>
-        <li>Quasi-Random sampling methods</li>
+        <li>- Monte Carlo simulations</li>
+        <li>- Latin Hypercube Sampling (LHS)</li>
+        <li>- Quasi-Random sampling methods</li>
     </ul>
 
     <h2>3. First-Order and Total-Order Sensitivity Indices</h2>
     <p>Calculation and interpretation of sensitivity indices:</p>
     <ul>
-        <li>Sobol' first-order indices (Si)</li>
-        <li>Total-order sensitivity indices (STi)</li>
-        <li>Comparison of "Jansen 1999", "Homma 1996", and "Sobol 2007" methods</li>
+        <li>- Sobol' first-order indices (Si)</li>
+        <li>- Total-order sensitivity indices (STi)</li>
+        <li>- Comparison of "Jansen 1999", "Homma 1996", and "Sobol 2007" methods</li>
     </ul>
 
     <h2>4. Visualization Techniques</h2>
     <p>Methods for visualizing GSA results:</p>
     <ul>
-        <li>Bar plots of sensitivity indices</li>
-        <li>Scatter plots of model inputs vs outputs</li>
-        <li>Convergence plots for different estimators</li>
+        <li>- Bar plots of sensitivity indices</li>
+        <li>- Scatter plots of model inputs vs outputs</li>
+        <li>- Convergence plots for different estimators</li>
     </ul>
 
     <h2>5. Sampling Techniques Comparison</h2>
     <p>Analysis of different sampling methods for GSA:</p>
     <ul>
-        <li>Random uniform sampling</li>
-        <li>Latin Hypercube Sampling (LHS)</li>
-        <li>Quasi-Random sequences (e.g., Sobol' sequences)</li>
+        <li>- Random uniform sampling</li>
+        <li>- Latin Hypercube Sampling (LHS)</li>
+        <li>- Quasi-Random sequences (e.g., Sobol' sequences)</li>
     </ul>
 
     <h2>6. Advanced GSA Concepts</h2>
     <p>Exploration of additional GSA techniques:</p>
     <ul>
-        <li>Bootstrapping for confidence intervals</li>
-        <li>Assessment of effective dimensions</li>
-        <li>Grouping and screening methods</li>
+        <li>- Bootstrapping for confidence intervals</li>
+        <li>- Assessment of effective dimensions</li>
+        <li>- Grouping and screening methods</li>
     </ul>
 
     <h2>7. Implementation and Scripts</h2>
@@ -108,9 +187,9 @@
     <h2>8. Computational Efficiency</h2>
     <p>Discussion on computational aspects of GSA:</p>
     <ul>
-        <li>Comparison of computation times for different methods</li>
-        <li>Strategies for optimizing GSA calculations</li>
-        <li>Parallel computing for large-scale GSA</li>
+        <li>- Comparison of computation times for different methods</li>
+        <li>- Strategies for optimizing GSA calculations</li>
+        <li>- Parallel computing for large-scale GSA</li>
     </ul>
 
     <p><a href="../index.html">Return to Main Page</a></p>
@@ -127,6 +206,10 @@
         }
 
         // Render formulas
+        renderFormula('bateman-system-formula', '\\begin{aligned} \\frac{dN_1(t)}{dt} &= -\\lambda_1 N_1(t) \\\\ \\frac{dN_i(t)}{dt} &= -\\lambda_i N_i(t) + \\lambda_{i-1} N_{i-1}(t) \\\\ \\frac{dN_k(t)}{dt} &= \\lambda_{k-1} N_{k-1}(t) \\end{aligned}');
+
+        renderFormula('bateman-master-equation', 'N_n(t) = N_1(0) \\times \\left( \\prod_{i=1}^{n-1} \\lambda_i \\right) \\times \\sum_{i=1}^{n} \\frac{e^{-\\lambda_i t}}{\\prod_{\\substack{j=1 \\\\ j \\neq i}}^{n} (\\lambda_j - \\lambda_i)}');
+
         renderFormula('bateman-formula', 'f(\\mathbf{x}) = \\sum_{i=1}^d (-1)^{i+1} \\exp(-ix_i)');
         
         renderFormula('sobol-g-formula', 'g(\\mathbf{x}) = \\prod_{i=1}^d \\frac{|4x_i - 2| + a_i}{1 + a_i}, \\quad x_i \\in [0,1]');

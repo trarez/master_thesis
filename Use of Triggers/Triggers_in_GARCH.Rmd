@@ -30,10 +30,16 @@ library(sensobol)
 
 getSymbols("MSFT", from = "2010-01-01", to = "2024-08-31")
 
-# Calculate returns
+# Calculate log-returns and remove the first observation due to differencing
 returns <- diff(log(MSFT$MSFT.Close))
-returns <- returns[-1]  # romove the 1st obs due to differencing
+returns <- returns[-1]
 ```
+
+```{r}
+summary(returns)
+plot(returns)
+```
+
 
 The model is specified...
 ```{r}
@@ -41,7 +47,7 @@ m <- 1
 s <-1
 
 spec <- ugarchspec(
-  variance.model = list(model = "tGARCH", garchOrder = c(1, 1)),
+  variance.model = list(model = "sGARCH", garchOrder = c(1, 1)),
   mean.model = list(armaOrder = c(1, 1), include.mean = TRUE),
   distribution.model="std", fixed.pars=list(shape=3)  # Student's t distribution for better fit
 )
@@ -49,7 +55,8 @@ spec <- ugarchspec(
 
 ...and then fitted:
 ```{r}
-fit <- ugarchfit(spec, returns)
+fit <- ugarchfit(spec, returns, solver = "hybrid",
+                 solver.control = list(tol = 1e-8, maxiter = 1000))
 ```
 
 ```{r}
@@ -66,19 +73,26 @@ $$\{\epsilon_t\} \sim t(5)$$
 The parameters of our model under scrutiny and the SA (hyper)parameters are defined:
 ```{r}
 # Define the parameters
-params <- c("ARCHorder", "GARCHorder", "ConstantTerm", "ARCHCoeff",
-            "GARCHCoeff", "studentT_dof", "TvsGJRGarchTrigger")
-params <- c("ARCHorder", "GARCHorder", "intercept_term", "ARCHCoeff",
-            "GARCHCoeff", "studentT_dof")
+params <- c(
+  "ARCHorder", 
+  "GARCHorder", 
+  "intercept_term", 
+  "ARCHCoeff", 
+  "GARCHCoeff", 
+  "studentT_dof", 
+  "TvsGJRGarchTrigger"
+            )
+
+# params <- c("ARCHorder", "GARCHorder", "intercept_term", "ARCHCoeff", "GARCHCoeff", "studentT_dof")
 N <- 2^13
 first <- "saltelli"
 total <- "jansen"
 ```
 
-The design matrix is created with the `sensobol` package and the parameters uniformly distributed random samples are mapped to their respective intervals. Recall that some intervals must respect the stochastic processes behind the GARCH model.
+The design matrix is created with the `sensobol` package and the parameters samples (distributed quasi-randomly) are mapped to their respective intervals. Recall that some intervals must respect the stochastic processes behind the GARCH model.
 ```{r}
 # create a design matrix with random sample
-mat <- as.data.frame(sobol_matrices(params = params, N = N, type = "R"))
+mat <- as.data.frame(sobol_matrices(params = params, N = N, type = "QRN"))
 
 #Now each variable must be transformed to the appropriate type and mapped in their proper intervals.
 
@@ -97,7 +111,8 @@ mat$GARCHCoeff <- mat$GARCHCoeff * 0.24999
 
 # Create intervals
 intervals <- seq(0, 1, by = 1/30)
-# Function to assign positional values
+
+# Function to assign positional values (from numerical to categorical)
 assign_position <- function(x, intervals) {
   interval_index <- findInterval(x, intervals, rightmost.closed = TRUE)
   return(interval_index)
@@ -107,17 +122,29 @@ mat$studentT_dof <- as.factor(assign_position(mat$studentT_dof, intervals))
 
 # map the costant term interval
 mat$intercept_term <- mat$intercept_term * 0.1
+```
 
+For the actual model selection in each run, a trigger is defined. If the trigger is 0, the model is the T-GARCH model, otherwise, it is a GJR-GARCH model.
+```{r}
 # Create the trigger
-# mat$TvsGJRGarchTrigger <- as.factor(cut(mat$TvsGJRGarchTrigger, breaks = c(-1, 0.5, 1), labels = c(0, 1), #                             right = FALSE))
+mat$TvsGJRGarchTrigger <- as.integer(mat$TvsGJRGarchTrigger > 0.5)
+
+table(mat$TvsGJRGarchTrigger)
+
+# Round all numeric values to 4 decimal places for better readability
+mat <- as.data.frame(sapply(mat, function(x) if(is.numeric(x)) round(x, digits = 4) else x))
+```
+
+```{r}
+head(mat, 10)
 ```
 
 Now the forecasting R function is defined. It involves the estimation of the GARCH model and the one-step ahead forecast at each matrix row. 
 
 ```{r}
-
 # Define the function
 compute_forecast <- function(mat, returns, num_rows = nrow(mat)) {
+  
   # Pre-allocate a vector for forecasts
   forecast_vector <- numeric(num_rows)
   
@@ -127,16 +154,32 @@ compute_forecast <- function(mat, returns, num_rows = nrow(mat)) {
     arch_order <- mat[row, "ARCHorder"]
     garch_order <- mat[row, "GARCHorder"]
     intercept_term <- mat[row, "intercept_term"]
-    intercept_term <- 0.05
+    intercept_term <- 0.05 # trial hardcoding
     arch_coeff <- mat[row, "ARCHCoeff"]
-    arch_coeff <- 1
+    arch_coeff <- 1 # trial hardcoding
     garch_coeff <- mat[row, "GARCHCoeff"]
-    garch_coeff <- 1
+    garch_coeff <- 1 # trial hardcoding
     student_t_dof <- mat[row, "studentT_dof"]
     
-    # Specify which GARCH to use
-    spec <- ugarchspec(
-      variance.model = list(model = "gjrGARCH",
+    # Specify (ifelse) which GARCH to use
+    if (mat[row, "TvsGJRGarchTrigger"] == 0) {
+      spec <- ugarchspec(
+        variance.model = list(model = "gjrGARCH",
+                              garchOrder = c(garch_order, arch_order)),
+        mean.model = list(armaOrder = c(0, 0), include.mean = TRUE),
+        distribution.model = "std",
+        start.pars = list(
+          mu = mean(returns),
+          omega = intercept_term,
+          alpha1 = arch_coeff,
+          beta1 = garch_coeff,
+          gamma1 = 0),
+        fixed.pars = list(shape = student_t_dof)
+      )
+    } else {
+      spec <- ugarchspec(
+      variance.model = list(model = "fGARCH",
+                            submodel = "TGARCH",
                             garchOrder = c(garch_order, arch_order)),
       mean.model = list(armaOrder = c(0, 0), include.mean = TRUE),
       distribution.model = "std",
@@ -145,9 +188,11 @@ compute_forecast <- function(mat, returns, num_rows = nrow(mat)) {
         omega = intercept_term,
         alpha1 = arch_coeff,
         beta1 = garch_coeff,
-        gamma1 = 0),
-      fixed.pars = list(shape = student_t_dof)
-    )
+        eta11 = 0),
+      fixed.pars = list(shape = student_t_dof,
+                        delta = 1)
+      )
+    }
     
     # Estimate and fit the GARCH Model to the stock returns
     fit <- try(ugarchfit(spec, returns, solver = "hybrid"), silent = TRUE)
@@ -163,6 +208,7 @@ compute_forecast <- function(mat, returns, num_rows = nrow(mat)) {
   
   return(forecast_vector)
 }
+
 ```
 
 Given function complexity, we run it on a small subset (10 rows) of the matrix to check if it works properly.
@@ -170,9 +216,11 @@ Given function complexity, we run it on a small subset (10 rows) of the matrix t
 start = Sys.time()
 compute_forecast(mat, returns, num_rows = 10)
 computation_time <- Sys.time() - start
+
+head(mat, 10)
 ```
 
-on a (rough) average, the function takes...
+on (a rough) average, the function takes...
 ```{r}
 as.double(computation_time/10)
 ```
@@ -194,11 +242,11 @@ registerDoParallel(n_cores)
 
 
 ```{r}
-out <- foreach(i = 1:nrow(mat),
-               .packages = "rugarch",
-               .combine = c) %dopar% {
-                 compute_forecast(mat, returns, num_rows = 100)
-               }
+# out <- foreach(i = 1:nrow(mat),
+#                .packages = "rugarch",
+#                .combine = c) %dopar% {
+#                  compute_forecast(mat, returns, num_rows = 100)
+#                }
                 
 ```
 
